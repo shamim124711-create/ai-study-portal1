@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Formula Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .formula-card{margin:15px 0;padding:15px;border-radius:12px;background:rgba(255,255,255,0.08)}
+    .formula-item{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+    input,select{width:100%;padding:12px;margin:8px 0}
+  </style>
+</head>
+<body>
+
+<header>📐 Math Formula Hub (Class 5–10)</header>
+
+<nav class="menu">
+  <button class="dropbtn" onclick="location.href='index.html'">🏠 Home</button>
+  <button class="dropbtn" onclick="location.href='math.html'">➗ Math</button>
+  <button class="dropbtn" onclick="location.href='mathmcq.html'">📝 MCQ</button>
+</nav>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🔍 Search Formula</h2>
+    <input type="text" id="searchInput" onkeyup="searchFormula()" placeholder="Search formula e.g. square, area, algebra">
+    <select id="classFilter" onchange="filterClass()">
+      <option value="all">All Classes</option>
+      <option value="5">Class 5</option>
+      <option value="6">Class 6</option>
+      <option value="7">Class 7</option>
+      <option value="8">Class 8</option>
+      <option value="9">Class 9</option>
+      <option value="10">Class 10</option>
+    </select>
+  </div>
+
+  <div id="formulaList">
+
+    <div class="formula-card formula-group" data-class="5">
+      <h2>Class 5–6 Basic</h2>
+      <div class="formula-item">Rectangle Area = length × width</div>
+      <div class="formula-item">Square Area = side × side</div>
+      <div class="formula-item">Perimeter of rectangle = 2(l+b)</div>
+      <div class="formula-item">Average = sum ÷ total number</div>
+      <div class="formula-item">Profit = selling price − cost price</div>
+      <div class="formula-item">Simple interest = (P×R×T)/100</div>
+    </div>
+
+    <div class="formula-card formula-group" data-class="7">
+      <h2>Class 7–8 Algebra</h2>
+      <div class="formula-item">(a+b)² = a² + 2ab + b²</div>
+      <div class="formula-item">(a-b)² = a² - 2ab + b²</div>
+      <div class="formula-item">(a+b)(a-b) = a² - b²</div>
+      <div class="formula-item">(a+b)³ = a³+b³+3ab(a+b)</div>
+      <div class="formula-item">x³+y³ = (x+y)(x²-xy+y²)</div>
+      <div class="formula-item">x³-y³ = (x-y)(x²+xy+y²)</div>
+    </div>
+
+    <div class="formula-card formula-group" data-class="9">
+      <h2>Class 9 Geometry</h2>
+      <div class="formula-item">Pythagoras: a²+b²=c²</div>
+      <div class="formula-item">Triangle area = 1/2 × base × height</div>
+      <div class="formula-item">Circle area = πr²</div>
+      <div class="formula-item">Circumference = 2πr</div>
+      <div class="formula-item">Cylinder volume = πr²h</div>
+      <div class="formula-item">Sphere volume = 4/3 πr³</div>
+    </div>
+
+    <div class="formula-card formula-group" data-class="10">
+      <h2>Class 10 Advanced</h2>
+      <div class="formula-item">Quadratic: x = (-b ± √(b²-4ac))/2a</div>
+      <div class="formula-item">α+β = -b/a</div>
+      <div class="formula-item">αβ = c/a</div>
+      <div class="formula-item">n! = n(n−1)!</div>
+      <div class="formula-item">a⁰ = 1</div>
+      <div class="formula-item">a⁻ⁿ = 1/aⁿ</div>
+      <div class="formula-item">(aᵐ)(aⁿ)=aᵐ⁺ⁿ</div>
+      <div class="formula-item">(aᵐ)ⁿ = aᵐⁿ</div>
+    </div>
+	<div class="formula-card">
+<h2>📘 Algebra (বীজগণিত)</h2>
+
+<div class="formula-item">(a+b)² = a² + 2ab + b²</div>
+<div class="formula-item">(a-b)² = a² - 2ab + b²</div>
+<div class="formula-item">(a+b)(a-b) = a² - b²</div>
+<div class="formula-item">(a+b)³ = a³ + 3a²b + 3ab² + b³</div>
+<div class="formula-item">(a-b)³ = a³ - 3a²b + 3ab² - b³</div>
+<div class="formula-item">a³+b³ = (a+b)(a²-ab+b²)</div>
+<div class="formula-item">a³-b³ = (a-b)(a²+ab+b²)</div>
+<div class="formula-item">(x+a)(x+b)=x²+(a+b)x+ab</div>
+<div class="formula-item">(x-a)(x-b)=x²-(a+b)x+ab</div>
+<div class="formula-item">(x+a)(x-a)=x²-a²</div>
+<div class="formula-item">(a+b+c)² = a²+b²+c²+2ab+2bc+2ca</div>
+<div class="formula-item">(a-b-c)² = a²+b²+c²-2ab-2ac+2bc</div>
+<div class="formula-item">x²+y² = (x+y)² - 2xy</div>
+<div class="formula-item">x²-y² = (x+y)(x-y)</div>
+<div class="formula-item">x³+y³+z³-3xyz=(x+y+z)(x²+y²+z²-xy-yz-zx)</div>
+<div class="formula-item">α+β = -b/a</div>
+<div class="formula-item">αβ = c/a</div>
+<div class="formula-item">x = (-b ± √(b²-4ac))/2a</div>
+<div class="formula-item">Δ = b² - 4ac</div>
+<div class="formula-item">a⁰ = 1</div>
+<div class="formula-item">a⁻ⁿ = 1/aⁿ</div>
+<div class="formula-item">aᵐ × aⁿ = aᵐ⁺ⁿ</div>
+<div class="formula-item">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</div>
+<div class="formula-item">(aᵐ)ⁿ = aᵐⁿ</div>
+<div class="formula-item">(ab)ⁿ = aⁿbⁿ</div>
+<div class="formula-item">n! = n(n-1)!</div>
+<div class="formula-item">0! = 1</div>
+</div>
+<div class="formula-card">
+<h2>📐 Geometry (জ্যামিতি)</h2>
+
+<div class="formula-item">Triangle area = 1/2 × base × height</div>
+<div class="formula-item">Rectangle area = l × w</div>
+<div class="formula-item">Square area = a²</div>
+<div class="formula-item">Parallelogram area = base × height</div>
+<div class="formula-item">Trapezium area = 1/2(a+b)h</div>
+<div class="formula-item">Circle area = πr²</div>
+<div class="formula-item">Circle circumference = 2πr</div>
+<div class="formula-item">Semicircle area = 1/2 πr²</div>
+<div class="formula-item">Cube volume = a³</div>
+<div class="formula-item">Cuboid volume = lwh</div>
+<div class="formula-item">Cylinder volume = πr²h</div>
+<div class="formula-item">Cone volume = 1/3 πr²h</div>
+<div class="formula-item">Sphere volume = 4/3 πr³</div>
+<div class="formula-item">Hemisphere volume = 2/3 πr³</div>
+<div class="formula-item">Pythagoras: a²+b²=c²</div>
+<div class="formula-item">Distance = √[(x₂-x₁)²+(y₂-y₁)²]</div>
+<div class="formula-item">Midpoint = ((x₁+x₂)/2, (y₁+y₂)/2)</div>
+<div class="formula-item">Slope = (y₂-y₁)/(x₂-x₁)</div>
+<div class="formula-item">Polygon angle sum = (n-2)×180°</div>
+<div class="formula-item">Each interior angle = ((n-2)×180)/n</div>
+<div class="formula-item">Arc length = (θ/360)×2πr</div>
+<div class="formula-item">Sector area = (θ/360)×πr²</div>
+<div class="formula-item">Diagonal of square = a√2</div>
+<div class="formula-item">Diagonal of rectangle = √(l²+w²)</div>
+</div>
+<div class="formula-card">
+<h2>📏 Trigonometry (ত্রিকোণমিতি)</h2>
+
+<div class="formula-item">sinθ = opposite/hypotenuse</div>
+<div class="formula-item">cosθ = adjacent/hypotenuse</div>
+<div class="formula-item">tanθ = opposite/adjacent</div>
+<div class="formula-item">cosecθ = 1/sinθ</div>
+<div class="formula-item">secθ = 1/cosθ</div>
+<div class="formula-item">cotθ = 1/tanθ</div>
+<div class="formula-item">sin²θ + cos²θ = 1</div>
+<div class="formula-item">1 + tan²θ = sec²θ</div>
+<div class="formula-item">1 + cot²θ = cosec²θ</div>
+<div class="formula-item">sin(90°-θ)=cosθ</div>
+<div class="formula-item">cos(90°-θ)=sinθ</div>
+<div class="formula-item">tan(90°-θ)=cotθ</div>
+<div class="formula-item">sin(A+B)=sinAcosB+cosAsinB</div>
+<div class="formula-item">sin(A-B)=sinAcosB-cosAsinB</div>
+<div class="formula-item">cos(A+B)=cosAcosB-sinAsinB</div>
+<div class="formula-item">cos(A-B)=cosAcosB+sinAsinB</div>
+<div class="formula-item">tan(A+B)=(tanA+tanB)/(1-tanAtanB)</div>
+<div class="formula-item">tan(A-B)=(tanA-tanB)/(1+tanAtanB)</div>
+<div class="formula-item">sin2A = 2sinAcosA</div>
+<div class="formula-item">cos2A = cos²A - sin²A</div>
+<div class="formula-item">tan2A = 2tanA/(1-tan²A)</div>
+</div>
+<div class="formula-card">
+<h2>🧠 More Formulas</h2>
+
+<div class="formula-item">Average = Sum / Number</div>
+<div class="formula-item">Percentage = (value/total)×100</div>
+<div class="formula-item">Profit = SP - CP</div>
+<div class="formula-item">Loss = CP - SP</div>
+<div class="formula-item">Profit % = (Profit/CP)×100</div>
+<div class="formula-item">Simple Interest = (P×R×T)/100</div>
+<div class="formula-item">Compound Interest = A - P</div>
+<div class="formula-item">Speed = Distance / Time</div>
+<div class="formula-item">Distance = Speed × Time</div>
+<div class="formula-item">Time = Distance / Speed</div>
+<div class="formula-item">LCM × GCD = product of two numbers</div>
+<div class="formula-item">Sum of first n natural numbers = n(n+1)/2</div>
+<div class="formula-item">Sum of squares = n(n+1)(2n+1)/6</div>
+<div class="formula-item">Sum of cubes = [n(n+1)/2]²</div>
+<div class="formula-item">π ≈ 3.1416</div>
+</div>
+
+  </div>
+</div>
+
+<script>
+function searchFormula(){
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const items = document.querySelectorAll(".formula-item");
+  items.forEach(item=>{
+    item.style.display = item.innerText.toLowerCase().includes(input) ? "block" : "none";
+  });
+}
+
+function filterClass(){
+  const val = document.getElementById("classFilter").value;
+  const groups = document.querySelectorAll(".formula-group");
+  groups.forEach(g=>{
+    if(val==="all"){ g.style.display="block"; }
+    else{
+      g.style.display = g.dataset.class === val ? "block" : "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math MCQ Test</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .timer{font-size:24px;font-weight:bold;color:#ff4d4d}
+    .question{margin:18px 0;padding:15px;border-radius:12px;background:rgba(255,255,255,0.08)}
+    .option{display:block;margin:8px 0;padding:10px;border-radius:8px;background:#1f2937;cursor:pointer}
+    .option input{margin-right:8px}
+    select,button{padding:10px 14px;border:none;border-radius:10px;cursor:pointer}
+    .calc-box{position:fixed;right:20px;top:110px;width:280px}
+    .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+    .calc-grid button,.calc-box input{width:100%;padding:10px}
+    @media(max-width:900px){.calc-box{position:static;width:100%;margin-top:20px}}
+  </style>
+</head>
+<body>
+
+<header>📝 Math MCQ Test</header>
+
+<nav class="menu">
+  <button class="dropbtn" onclick="location.href='index.html'">🏠 Home</button>
+  <button class="dropbtn" onclick="location.href='math.html'">➗ Math</button>
+</nav>
+
+<div class="container">
+  <div class="card topbar">
+    <div>
+      <label>Select Set:</label>
+      <select id="setSelect">
+        <option>Set 1</option><option>Set 2</option><option>Set 3</option><option>Set 4</option><option>Set 5</option>
+        <option>Set 6</option><option>Set 7</option><option>Set 8</option><option>Set 9</option><option>Set 10</option>
+      </select>
+      <button onclick="startTest()">Start Test</button>
+    </div>
+    <div class="timer" id="timer">35:00</div>
+  </div>
+
+  <div id="quizBox"></div>
+  <div class="card" id="resultBox" style="display:none;"></div>
+</div>
+
+<div class="calc-box">
+  <div class="card">
+    <h3>🧮 Smart Calculator</h3>
+    <input id="display" type="text" readonly style="text-align:right;font-size:22px;height:50px">
+
+    <div class="calc-grid">
+      <button onclick="clearCalc()">C</button>
+      <button onclick="backspace()">⌫</button>
+      <button onclick="addVal('%')">%</button>
+      <button onclick="addVal('/')">÷</button>
+
+      <button onclick="addVal('7')">7</button>
+      <button onclick="addVal('8')">8</button>
+      <button onclick="addVal('9')">9</button>
+      <button onclick="addVal('*')">×</button>
+
+      <button onclick="addVal('4')">4</button>
+      <button onclick="addVal('5')">5</button>
+      <button onclick="addVal('6')">6</button>
+      <button onclick="addVal('-')">−</button>
+
+      <button onclick="addVal('1')">1</button>
+      <button onclick="addVal('2')">2</button>
+      <button onclick="addVal('3')">3</button>
+      <button onclick="addVal('+')">+</button>
+
+      <button onclick="addVal('0')">0</button>
+      <button onclick="addVal('.')">.</button>
+      <button onclick="square()">x²</button>
+      <button onclick="solve()">=</button>
+
+      <button onclick="cube()">x³</button>
+      <button onclick="root()">√</button>
+      <button onclick="addVal('(')">(</button>
+      <button onclick="addVal(')')">)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const allQuestions = [
+ {q:"If x + 1/x = 3, then x² + 1/x² = ?", o:["7","5","9","11"], a:0},
+ {q:"Roots of x² - 5x + 6 = 0 ?", o:["2,3","1,6","-2,-3","3,4"], a:0},
+ {q:"(a+b)³ = ?", o:["a³+b³+3ab(a+b)","a³+b³","a²+b²","2ab"], a:0},
+ {q:"Discriminant of x²+4x+4 ?", o:["0","4","8","-4"], a:0},
+ {q:"0! = ?", o:["1","0","undefined","2"], a:0},
+ {q:"2⁵ × 2³ = ?", o:["2⁸","2¹⁵","2²","16"], a:0},
+ {q:"√144 = ?", o:["10","11","12","13"], a:2},
+ {q:"If α,β roots then α+β ?", o:["-b/a","c/a","b/a","a/b"], a:0},
+ {q:"(x-y)² = ?", o:["x²+y²-2xy","x²-y²","x²+y²+2xy","xy"], a:0},
+ {q:"3³ + 4² = ?", o:["25","43","31","36"], a:1}
+];
+
+// extra hard generated
+for(let i=11;i<=70;i++){
+  let n=i+3;
+  allQuestions.push({
+    q:`If ${n}² - ${i}² = ?`,
+    o:[String((n*n)-(i*i)), String((n*n)-(i*i)+2), String((n*n)-(i*i)-1), String((n*n))],
+    a:0
+  });
+}
+
+let currentQuestions = [];
+let timerInt;
+let timeLeft = 35*60;
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+
+function startTest(){
+  clearInterval(timerInt);
+  timeLeft = 35*60;
+  updateTimer();
+  timerInt = setInterval(countdown,1000);
+
+  // selected set changes random seed naturally by reshuffle
+  currentQuestions = shuffle(allQuestions).slice(0,35);
+  renderQuiz();
+  document.getElementById("resultBox").style.display = "none";
+}
+
+function renderQuiz(){
+  const box = document.getElementById("quizBox");
+  box.innerHTML = "";
+  currentQuestions.forEach((item,idx)=>{
+    let html = `<div class="card question"><h3>${idx+1}. ${item.q}</h3>`;
+    item.o.forEach((op,i)=>{
+      html += `<label class="option"><input type="radio" name="q${idx}" value="${i}">${op}</label>`;
+    });
+    html += `</div>`;
+    box.innerHTML += html;
+  });
+  box.innerHTML += `<button onclick="submitTest()">Submit Test</button>`;
+}
+
+function submitTest(){
+  clearInterval(timerInt);
+  let score = 0;
+  currentQuestions.forEach((item,idx)=>{
+    const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+    if(selected && parseInt(selected.value) === item.a) score++;
+  });
+  const percent = ((score/35)*100).toFixed(1);
+  const result = document.getElementById("resultBox");
+  result.style.display = "block";
+  result.innerHTML = `<h2>✅ Result</h2><p>Score: ${score}/35</p><p>${percent}%</p>`;
+}
+
+function countdown(){
+  timeLeft--;
+  updateTimer();
+  if(timeLeft<=0) submitTest();
+}
+function updateTimer(){
+  const m = String(Math.floor(timeLeft/60)).padStart(2,'0');
+  const s = String(timeLeft%60).padStart(2,'0');
+  document.getElementById("timer").innerText = `${m}:${s}`;
+}
+
+// calculator
+function clearCalc(){ display.value=""; }
+function backspace(){ display.value = display.value.slice(0,-1); }
+function addVal(v){ display.value += v; }
+function solve(){ try{ display.value = eval(display.value); } catch { display.value="Error"; } }
+function square(){ let v=parseFloat(display.value); if(!isNaN(v)) display.value=v*v; }
+function cube(){ let v=parseFloat(display.value); if(!isNaN(v)) display.value=v*v*v; }
+function root(){ let v=parseFloat(display.value); if(!isNaN(v)) display.value=Math.sqrt(v); }
+</script>
+
+</body>
+</html>

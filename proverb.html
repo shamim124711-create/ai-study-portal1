@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proverb Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>📚 English Proverb Hub</header>
+
+<nav class="menu">
+  <button class="dropbtn" onclick="location.href='index.html'">🏠 Home</button>
+  <button class="dropbtn" onclick="location.href='paragraph.html'">Paragraph</button>
+  <button class="dropbtn" onclick="location.href='composition.html'">Composition</button>
+  <button class="dropbtn" onclick="location.href='dialogue.html'">Dialogue</button>
+</nav>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🔍 Search Proverb</h2>
+    <input type="text" id="searchInput" onkeyup="searchProverb()" placeholder="Search proverb...">
+  </div>
+
+  <div id="proverbList">
+
+    <div class="card proverb-item">
+      <h2>1. A friend in need is a friend indeed</h2>
+      <p><b>বাংলা অর্থ:</b> বিপদের বন্ধুই প্রকৃত বন্ধু।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>2. Time and tide wait for none</h2>
+      <p><b>বাংলা অর্থ:</b> সময় ও স্রোত কারো জন্য অপেক্ষা করে না।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>3. Honesty is the best policy</h2>
+      <p><b>বাংলা অর্থ:</b> সততাই সর্বোত্তম নীতি।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>4. Slow and steady wins the race</h2>
+      <p><b>বাংলা অর্থ:</b> ধীরে সুস্থে চললে সফলতা আসে।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>5. Where there is a will, there is a way</h2>
+      <p><b>বাংলা অর্থ:</b> ইচ্ছা থাকলে উপায় হয়।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>6. Practice makes a man perfect</h2>
+      <p><b>বাংলা অর্থ:</b> অনুশীলন মানুষকে নিখুঁত করে।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>7. Health is wealth</h2>
+      <p><b>বাংলা অর্থ:</b> স্বাস্থ্যই সম্পদ।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>8. Knowledge is power</h2>
+      <p><b>বাংলা অর্থ:</b> জ্ঞানই শক্তি।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>9. No pain, no gain</h2>
+      <p><b>বাংলা অর্থ:</b> কষ্ট ছাড়া সাফল্য নেই।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>10. Better late than never</h2>
+      <p><b>বাংলা অর্থ:</b> না হওয়ার চেয়ে দেরিতে হওয়া ভালো।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>11. Look before you leap</h2>
+      <p><b>বাংলা অর্থ:</b> কাজের আগে চিন্তা কর।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>12. All that glitters is not gold</h2>
+      <p><b>বাংলা অর্থ:</b> চকচক করলেই সোনা হয় না।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>13. Unity is strength</h2>
+      <p><b>বাংলা অর্থ:</b> ঐক্যই শক্তি।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>14. Failure is the pillar of success</h2>
+      <p><b>বাংলা অর্থ:</b> ব্যর্থতাই সাফল্যের চাবিকাঠি।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>15. Empty vessels sound much</h2>
+      <p><b>বাংলা অর্থ:</b> অল্প বিদ্যা ভয়ংকরী।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>16. United we stand, divided we fall</h2>
+      <p><b>বাংলা অর্থ:</b> একতাই বল, বিভক্তিতে পতন।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>17. Cut your coat according to your cloth</h2>
+      <p><b>বাংলা অর্থ:</b> আয় বুঝে ব্যয় কর।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>18. Birds of a feather flock together</h2>
+      <p><b>বাংলা অর্থ:</b> সমস্বভাবের লোক একত্রিত হয়।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>19. As you sow, so you reap</h2>
+      <p><b>বাংলা অর্থ:</b> যেমন কর্ম তেমন ফল।</p>
+    </div>
+
+    <div class="card proverb-item">
+      <h2>20. Necessity is the mother of invention</h2>
+      <p><b>বাংলা অর্থ:</b> প্রয়োজন আবিষ্কারের জননী।</p>
+    </div>
+	<div class="card proverb-item"><h2>21. Better an empty house than a bad tenant</h2><p><b>বাংলা অর্থ:</b> খারাপ সঙ্গীর চেয়ে একা থাকা ভালো।</p></div>
+<div class="card proverb-item"><h2>22. Actions speak louder than words</h2><p><b>বাংলা অর্থ:</b> কথার চেয়ে কাজ বড়।</p></div>
+<div class="card proverb-item"><h2>23. A little learning is a dangerous thing</h2><p><b>বাংলা অর্থ:</b> অল্প বিদ্যা ভয়ংকরী।</p></div>
+<div class="card proverb-item"><h2>24. An idle brain is the devil’s workshop</h2><p><b>বাংলা অর্থ:</b> অলস মস্তিষ্ক শয়তানের কারখানা।</p></div>
+<div class="card proverb-item"><h2>25. Barking dogs seldom bite</h2><p><b>বাংলা অর্থ:</b> যারা বেশি চিৎকার করে তারা কম ক্ষতি করে।</p></div>
+<div class="card proverb-item"><h2>26. Charity begins at home</h2><p><b>বাংলা অর্থ:</b> দান শুরু হয় নিজের ঘর থেকে।</p></div>
+<div class="card proverb-item"><h2>27. Do or die</h2><p><b>বাংলা অর্থ:</b> করো অথবা মরো।</p></div>
+<div class="card proverb-item"><h2>28. Easier said than done</h2><p><b>বাংলা অর্থ:</b> বলা সহজ, করা কঠিন।</p></div>
+<div class="card proverb-item"><h2>29. Every cloud has a silver lining</h2><p><b>বাংলা অর্থ:</b> খারাপ সময়েও ভালো কিছু থাকে।</p></div>
+<div class="card proverb-item"><h2>30. Experience is the best teacher</h2><p><b>বাংলা অর্থ:</b> অভিজ্ঞতাই সেরা শিক্ষক।</p></div>
+
+<div class="card proverb-item"><h2>31. Fortune favors the brave</h2><p><b>বাংলা অর্থ:</b> সাহসীদের ভাগ্য সহায়।</p></div>
+<div class="card proverb-item"><h2>32. God helps those who help themselves</h2><p><b>বাংলা অর্থ:</b> যারা নিজের সাহায্য করে, ঈশ্বরও তাদের সাহায্য করেন।</p></div>
+<div class="card proverb-item"><h2>33. Half a loaf is better than none</h2><p><b>বাংলা অর্থ:</b> কিছু না থাকার চেয়ে অল্প থাকা ভালো।</p></div>
+<div class="card proverb-item"><h2>34. Haste makes waste</h2><p><b>বাংলা অর্থ:</b> তাড়াহুড়ো করলে ক্ষতি হয়।</p></div>
+<div class="card proverb-item"><h2>35. It never rains but it pours</h2><p><b>বাংলা অর্থ:</b> বিপদ একসাথে আসে।</p></div>
+<div class="card proverb-item"><h2>36. Jack of all trades, master of none</h2><p><b>বাংলা অর্থ:</b> সবজান্তা, কোনো কাজেই পারদর্শী নয়।</p></div>
+<div class="card proverb-item"><h2>37. Knowledge is a treasure</h2><p><b>বাংলা অর্থ:</b> জ্ঞান এক মূল্যবান সম্পদ।</p></div>
+<div class="card proverb-item"><h2>38. Let bygones be bygones</h2><p><b>বাংলা অর্থ:</b> যা গেছে তা যেতে দাও।</p></div>
+<div class="card proverb-item"><h2>39. Make hay while the sun shines</h2><p><b>বাংলা অর্থ:</b> সুযোগ থাকতেই কাজ কর।</p></div>
+<div class="card proverb-item"><h2>40. No rose without a thorn</h2><p><b>বাংলা অর্থ:</b> কাঁটা ছাড়া গোলাপ নেই।</p></div>
+
+<div class="card proverb-item"><h2>41. Old is gold</h2><p><b>বাংলা অর্থ:</b> পুরোনো জিনিস মূল্যবান।</p></div>
+<div class="card proverb-item"><h2>42. Prevention is better than cure</h2><p><b>বাংলা অর্থ:</b> প্রতিকারের চেয়ে প্রতিরোধ ভালো।</p></div>
+<div class="card proverb-item"><h2>43. Rome was not built in a day</h2><p><b>বাংলা অর্থ:</b> বড় কাজ এক দিনে হয় না।</p></div>
+<div class="card proverb-item"><h2>44. Strike while the iron is hot</h2><p><b>বাংলা অর্থ:</b> সুযোগ বুঝে কাজ কর।</p></div>
+<div class="card proverb-item"><h2>45. The pen is mightier than the sword</h2><p><b>বাংলা অর্থ:</b> কলম তরবারির চেয়ে শক্তিশালী।</p></div>
+<div class="card proverb-item"><h2>46. Too many cooks spoil the broth</h2><p><b>বাংলা অর্থ:</b> বেশি লোক মিলে কাজ নষ্ট হয়।</p></div>
+<div class="card proverb-item"><h2>47. Truth prevails</h2><p><b>বাংলা অর্থ:</b> সত্যের জয় হয়।</p></div>
+<div class="card proverb-item"><h2>48. United we stand</h2><p><b>বাংলা অর্থ:</b> ঐক্যে বল।</p></div>
+<div class="card proverb-item"><h2>49. Waste not, want not</h2><p><b>বাংলা অর্থ:</b> অপচয় না করলে অভাব হয় না।</p></div>
+<div class="card proverb-item"><h2>50. You reap what you sow</h2><p><b>বাংলা অর্থ:</b> যেমন কর্ম তেমন ফল।</p></div>
+
+<div class="card proverb-item"><h2>51. All’s well that ends well</h2><p><b>বাংলা অর্থ:</b> শেষ ভালো যার সব ভালো তার।</p></div>
+<div class="card proverb-item"><h2>52. Beggars cannot be choosers</h2><p><b>বাংলা অর্থ:</b> অভাবীর বাছাই নেই।</p></div>
+<div class="card proverb-item"><h2>53. Better safe than sorry</h2><p><b>বাংলা অর্থ:</b> সাবধান থাকা ভালো।</p></div>
+<div class="card proverb-item"><h2>54. Cleanliness is next to godliness</h2><p><b>বাংলা অর্থ:</b> পরিচ্ছন্নতা ঈমানের অংশ।</p></div>
+<div class="card proverb-item"><h2>55. Don’t count your chickens before they hatch</h2><p><b>বাংলা অর্থ:</b> কাজের আগে ফল আশা করো না।</p></div>
+<div class="card proverb-item"><h2>56. Every dog has its day</h2><p><b>বাংলা অর্থ:</b> সবারই একদিন ভালো সময় আসে।</p></div>
+<div class="card proverb-item"><h2>57. Familiarity breeds contempt</h2><p><b>বাংলা অর্থ:</b> অতিরিক্ত ঘনিষ্ঠতা অবজ্ঞা আনে।</p></div>
+<div class="card proverb-item"><h2>58. Give and take makes good friendship</h2><p><b>বাংলা অর্থ:</b> দেওয়া-নেওয়ায় বন্ধুত্ব ভালো থাকে।</p></div>
+<div class="card proverb-item"><h2>59. Hope for the best</h2><p><b>বাংলা অর্থ:</b> সেরার আশা করো।</p></div>
+<div class="card proverb-item"><h2>60. Ignorance is bliss</h2><p><b>বাংলা অর্থ:</b> অজ্ঞতা কখনো সুখের।</p></div>
+
+<div class="card proverb-item"><h2>61. Justice delayed is justice denied</h2><p><b>বাংলা অর্থ:</b> বিলম্বিত বিচার মানে বিচার না পাওয়া।</p></div>
+<div class="card proverb-item"><h2>62. Like father, like son</h2><p><b>বাংলা অর্থ:</b> বাপকা বেটা।</p></div>
+<div class="card proverb-item"><h2>63. Money talks</h2><p><b>বাংলা অর্থ:</b> টাকা অনেক কিছু করতে পারে।</p></div>
+<div class="card proverb-item"><h2>64. Necessity knows no law</h2><p><b>বাংলা অর্থ:</b> প্রয়োজনে আইন মানে না।</p></div>
+<div class="card proverb-item"><h2>65. One swallow does not make a summer</h2><p><b>বাংলা অর্থ:</b> একটিমাত্র ঘটনা দিয়ে সিদ্ধান্ত নয়।</p></div>
+<div class="card proverb-item"><h2>66. Penny wise, pound foolish</h2><p><b>বাংলা অর্থ:</b> অল্প বাঁচাতে বড় ক্ষতি করা।</p></div>
+<div class="card proverb-item"><h2>67. Seeing is believing</h2><p><b>বাংলা অর্থ:</b> চোখে দেখাই বিশ্বাস।</p></div>
+<div class="card proverb-item"><h2>68. The early bird catches the worm</h2><p><b>বাংলা অর্থ:</b> আগে উঠলে আগে পাওয়া যায়।</p></div>
+<div class="card proverb-item"><h2>69. To err is human</h2><p><b>বাংলা অর্থ:</b> ভুল করা মানুষের স্বভাব।</p></div>
+<div class="card proverb-item"><h2>70. United we stand, divided we fall</h2><p><b>বাংলা অর্থ:</b> ঐক্যে শক্তি, বিভক্তিতে পতন।</p></div>
+
+  </div>
+
+</div>
+
+<script>
+function searchProverb(){
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const items = document.querySelectorAll(".proverb-item");
+
+  items.forEach(item => {
+    item.style.display = item.innerText.toLowerCase().includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>

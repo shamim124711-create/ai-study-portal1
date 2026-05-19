@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Right Form of Verbs Master - Endless Mode</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e1e38);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .game-container {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 35px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    h1 {
+      color: #06b6d4;
+      font-size: 26px;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .stat { font-weight: 600; font-size: 14px; }
+    #score { color: #f59e0b; }
+    #timer { color: #ef4444; }
+    #lives { color: #f43f5e; letter-spacing: 2px; }
+
+    .question-box {
+      background: rgba(6, 182, 212, 0.05);
+      border-left: 4px solid #06b6d4;
+      padding: 20px;
+      border-radius: 0 16px 16px 0;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .verb-hint {
+      color: #f59e0b;
+      font-weight: 600;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    @media (max-width: 480px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      padding: 15px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: #06b6d4;
+      transform: translateY(-2px);
+    }
+
+    .explanation-box {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .correct-style {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid #22c55e;
+      color: #4ade80;
+    }
+
+    .wrong-style {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid #ef4444;
+      color: #f87171;
+    }
+
+    .next-btn {
+      background: #06b6d4;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      display: none;
+    }
+
+    .next-btn:hover {
+      background: #0891b2;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .back-link:hover { color: #f8fafc; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-container">
+  <h1>📝 Right Form of Verbs Master</h1>
+  <p class="subtitle">র্যান্ডম প্রশ্ন আসতেই থাকবে! সঠিক উত্তর দিয়ে স্কোর বাড়িয়ে চলুন, বস।</p>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><i class="fa-solid fa-trophy"></i> Score: <span id="score">0</span></div>
+    <div class="stat"><i class="fa-solid fa-stopwatch"></i> Time: <span id="timer">20</span>s</div>
+    <div class="stat" id="lives">❤️❤️❤️</div>
+  </div>
+
+  <!-- QUESTION DISPLAY -->
+  <div class="question-box" id="question-text">
+    Loading question...
+  </div>
+
+  <!-- OPTIONS -->
+  <div class="options-grid" id="options-container"></div>
+
+  <!-- RULE/EXPLANATION BOX -->
+  <div id="explanation" class="explanation-box"></div>
+
+  <!-- NEXT BUTTON -->
+  <button id="next-btn" class="next-btn" onclick="generateRandomQuestion()">পরবর্তী র্যান্ডম প্রশ্ন <i class="fa-solid fa-shuffle"></i></button>
+
+  <a href="index.html" class="back-link"><i class="fa-solid fa-house"></i> পোর্টালে ফিরে যান</a>
+</div>
+
+<script>
+  // সমৃদ্ধ র্যান্ডম প্রশ্ন ব্যাংক
+  const questionBank = [
+    { sentence: "The earth _________ around the sun.", verb: "move", options: ["moves", "moving", "moved", "has moved"], answer: "moves", rule: "Universal Truth বা চিরন্তন সত্য বাক্য সবসময় Present Indefinite Tense হয়।" },
+    { sentence: "He went to the library with a view to _________ books.", verb: "read", options: ["reading", "read", "reads", "to read"], answer: "reading", rule: "'With a view to' বা 'look forward to' এর পর verb-এর সাথে ing যুক্ত হয়।" },
+    { sentence: "It is high time we _________ our bad habits.", verb: "change", options: ["changed", "change", "changing", "have changed"], answer: "changed", rule: "'It is high time' বা 'It is time' থাকলে পরবর্তী clause-টি Past Indefinite (V2) হয়।" },
+    { sentence: "The virtue of honesty _________ always rewarded.", verb: "be", options: ["is", "are", "were", "been"], answer: "is", rule: "Preposition (of) এর আগের Noun (Virtue) অনুযায়ী Verb বসে। Virtue সিঙ্গুলার তাই 'is' বসেছে।" },
+    { sentence: "Yesterday I _________ a beautiful bird in the sky.", verb: "see", options: ["saw", "see", "seen", "was seeing"], answer: "saw", rule: "বাক্যে Yesterday, ago, last-এর মতো অতীত নির্দেশক শব্দ থাকলে Past Indefinite Form (V2) হয়।" },
+    { sentence: "Neither of the boys _________ present today.", verb: "be", options: ["is", "are", "were", "been"], answer: "is", rule: "Each, Every, Neither, Either ইত্যাদি বাক্যের Subject হলে Verb সবসময় Singular হয়।" },
+    { sentence: "The headmaster and secretary _________ attending the meeting.", verb: "be", options: ["is", "are", "were", "have"], answer: "is", rule: "যদি একই ব্যক্তিকে দুটি পদবী বোঝায় (The এক জায়গায় আছে), তবে Verb Singular হয়।" },
+    { sentence: "The rich _________ not always happy.", verb: "be", options: ["are", "is", "was", "has"], answer: "are", rule: "Adjective-এর আগে 'The' বসলে তা Plural Common Noun হয়ে যায়, তাই Verb-ও Plural (are) হবে।" },
+    { sentence: "We should avoid _________ junk food.", verb: "eat", options: ["eating", "eat", "to eat", "eaten"], answer: "eating", rule: "Avoid, mind, enjoy, practice ইত্যাদি transitive verb-এর পর সরাসরি আরেকটি verb আসলে তার সাথে ing যুক্ত হয়।" },
+    { sentence: "One of my friends _________ a brilliant doctor.", verb: "be", options: ["is", "are", "were", "been"], answer: "is", rule: "'One of the' এর পরে Noun টি Plural হলেও মূল Subject হলো 'One', তাই Verb সর্বদা Singular হয়।" }
+  ];
+
+  let currentQuestion = null;
+  let score = 0;
+  let lives = 3;
+  let timeLeft = 20;
+  let countdownTimer = null;
+
+  function initGame() {
+    score = 0;
+    lives = 3;
+    document.getElementById("score").innerText = score;
+    updateLivesDisplay();
+    generateRandomQuestion();
+  }
+
+  function updateLivesDisplay() {
+    let hearts = "";
+    for(let i=0; i<lives; i++) { hearts += "❤️"; }
+    if(lives === 0) { hearts = "💀 Game Over"; }
+    document.getElementById("lives").innerText = hearts;
+  }
+
+  function startTimer() {
+    clearInterval(countdownTimer);
+    timeLeft = 20;
+    document.getElementById("timer").innerText = timeLeft;
+    
+    countdownTimer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("timer").innerText = timeLeft;
+      
+      if(timeLeft <= 0) {
+        clearInterval(countdownTimer);
+        handleTimeout();
+      }
+    }, 1000);
+  }
+
+  function generateRandomQuestion() {
+    document.getElementById("explanation").style.display = "none";
+    document.getElementById("next-btn").style.display = "none";
+
+    // রান্ডম ইন্ডেক্স সিলেক্ট করা (কখনো প্রশ্ন শেষ হবে না)
+    let randomIndex = Math.floor(Math.random() * questionBank.length);
+    currentQuestion = questionBank[randomIndex];
+
+    // বাক্যটি স্ক্রিনে দেখানো
+    document.getElementById("question-text").innerHTML = `
+      <strong>Question:</strong> ${currentQuestion.sentence.replace("_________", "<u>______</u>")} <br>
+      <span style="font-size:14px; color:#94a3b8;">Base Verb: <span class="verb-hint">(${currentQuestion.verb})</span></span>
+    `;
+
+    // অপশনগুলো সাজানো (র্যান্ডম অর্ডারে দেখানোর জন্য অ্যারে একটু শাফেল করা হলো)
+    let options = [...currentQuestion.options].sort(() => 0.5 - Math.random());
+    
+    let optionsContainer = document.getElementById("options-container");
+    optionsContainer.innerHTML = "";
+    
+    options.forEach(option => {
+      let button = document.createElement("button");
+      button.className = "option-btn";
+      button.innerText = option;
+      button.onclick = () => checkAnswer(button, option);
+      optionsContainer.appendChild(button);
+    });
+
+    startTimer();
+  }
+
+  function checkAnswer(selectedButton, selectedOption) {
+    clearInterval(countdownTimer);
+    let expBox = document.getElementById("explanation");
+    
+    let allButtons = document.querySelectorAll(".option-btn");
+    allButtons.forEach(btn => btn.disabled = true);
+
+    if (selectedOption === currentQuestion.answer) {
+      score += 10;
+      document.getElementById("score").innerText = score;
+      
+      selectedButton.style.background = "#22c55e";
+      selectedButton.style.borderColor = "#22c55e";
+      selectedButton.style.color = "#fff";
+      
+      expBox.className = "explanation-box correct-style";
+      expBox.innerHTML = `<strong><i class="fa-solid fa-circle-check"></i> চমৎকার উত্তর, বস! সঠিক হয়েছে।</strong><br><br>${currentQuestion.rule}`;
+    } else {
+      lives--;
+      updateLivesDisplay();
+      
+      selectedButton.style.background = "#ef4444";
+      selectedButton.style.borderColor = "#ef4444";
+      selectedButton.style.color = "#fff";
+      
+      expBox.className = "explanation-box wrong-style";
+      expBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark"></i> ভুল উত্তর, বস! সঠিক উত্তর: ${currentQuestion.answer}</strong><br><br><strong>নিয়ম:</strong> ${currentQuestion.rule}`;
+    }
+
+    expBox.style.display = "block";
+    
+    if (lives > 0) {
+      document.getElementById("next-btn").style.display = "block";
+    } else {
+      setTimeout(() => {
+        alert(`গেম ওভার, বস! আপনার চূড়ান্ত স্কোর: ${score}`);
+        initGame();
+      }, 600);
+    }
+  }
+
+  function handleTimeout() {
+    lives--;
+    updateLivesDisplay();
+    
+    let expBox = document.getElementById("explanation");
+    let allButtons = document.querySelectorAll(".option-btn");
+    allButtons.forEach(btn => btn.disabled = true);
+
+    expBox.className = "explanation-box wrong-style";
+    expBox.innerHTML = `<strong><i class="fa-solid fa-clock"></i> সময় শেষ, বস!</strong> ১টি লাইফ হারিয়েছেন। সঠিক উত্তর ছিল: <strong>${currentQuestion.answer}</strong>`;
+    expBox.style.display = "block";
+
+    if (lives > 0) {
+      document.getElementById("next-btn").style.display = "block";
+    } else {
+      alert(`সময় শেষ এবং আপনার সব লাইফ শেষ! চূড়ান্ত স্কোর: ${score}`);
+      initGame();
+    }
+  }
+
+  window.onload = initGame;
+</script>
+
+</body>
+</html>

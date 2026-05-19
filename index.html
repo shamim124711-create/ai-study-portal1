@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Portal - Premium</title>
+  
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* CSS RESET & VARIABLES */
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    :root {
+      --primary-cyan: #06b6d4;
+      --primary-hover: #0891b2;
+      --accent-amber: #f59e0b;
+      --bg-gradient: linear-gradient(135deg, #0f172a, #1e1e38);
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 25px 20px;
+      font-size: 36px;
+      font-weight: 700;
+      background: #090d16;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    /* NAVIGATION BAR */
+    .menu {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 15px;
+      background: #0b111e;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropbtn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown:hover .dropbtn {
+      background: var(--primary-cyan);
+      border-color: var(--primary-cyan);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 52px;
+      left: 0;
+      background: #111827;
+      min-width: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      border: 1px solid var(--card-border);
+    }
+
+    .dropdown-content a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      padding: 14px 16px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .dropdown-content a:hover {
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--primary-cyan);
+      padding-left: 22px;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    /* MAIN CONTAINER & GRID */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 25px;
+    }
+
+    /* CARDS STRUCTURE */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(6, 182, 212, 0.3);
+    }
+
+    .hero { grid-column: span 8; }
+    .side-card { grid-column: span 4; }
+    .full-card { grid-column: span 12; }
+
+    .card h1, .card h2 {
+      color: var(--primary-cyan);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    /* BUTTONS */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button.main-btn {
+      background: var(--accent-amber);
+      color: #000;
+      font-weight: 600;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.main-btn:hover {
+      background: #f5b02b;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+      transform: scale(1.03);
+    }
+
+    button.sec-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    button.sec-btn:hover {
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* QUICK LAUNCH GRID BUTTONS */
+    .grid-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-buttons button {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 15px;
+      border-radius: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-buttons button:hover {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: var(--primary-cyan);
+      color: var(--primary-cyan);
+    }
+
+    /* PROGRESS BAR */
+    .progress-container {
+      background: rgba(255,255,255,0.05);
+      border-radius: 50px;
+      height: 14px;
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid var(--card-border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      border-radius: 50px;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    }
+
+    /* CLOCK STYLE */
+    #clock {
+      font-size: 46px;
+      font-weight: 700;
+      color: #fde047;
+      text-shadow: 0 0 20px rgba(253, 224, 71, 0.3);
+      font-family: monospace;
+      letter-spacing: 2px;
+      margin: 10px 0;
+    }
+
+    /* TIP BOX ANIMATION */
+    #tipBox {
+      background: rgba(6, 182, 212, 0.05);
+      border-left: 4px solid var(--primary-cyan);
+      padding: 15px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 15px;
+      display: none;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .hero, .side-card { grid-column: span 12; }
+    }
+    @media (max-width: 600px) {
+      header { font-size: 28px; }
+      .grid-buttons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🚀 AI Study Portal</header>
+
+<!-- NAVIGATION -->
+<nav class="menu">
+
+  <!-- Study Dropdown -->
+  <div class="dropdown">
+    <button class="dropbtn"><i class="fa-solid fa-book"></i> Study <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></button>
+    <div class="dropdown-content">
+      <a href="routine.html"><i class="fa-solid fa-calendar-days"></i> Routine</a>
+      <a href="notes.html"><i class="fa-solid fa-file-lines"></i> Notes</a>
+      <a href="countdown.html"><i class="fa-solid fa-hourglass-half"></i> Countdown</a>
+    </div>
+  </div>
+
+  <!-- English Dropdown -->
+  <div class="dropdown">
+    <button class="dropbtn"><i class="fa-solid fa-language"></i> English <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></button>
+    <div class="dropdown-content">
+      <a href="paragraph.html"><i class="fa-solid fa-align-left"></i> Paragraph</a>
+      <a href="composition.html"><i class="fa-solid fa-pen-nib"></i> Composition</a>
+      <a href="dialogue.html"><i class="fa-solid fa-comments"></i> Dialogue</a>
+      <a href="proverb.html"><i class="fa-solid fa-quote-left"></i> Proverb</a>
+      <a href="enggame.html"><i class="fa-solid fa-gamepad"></i> English Game</a>
+	  <a href="ruls1.html"><i class="fa-solid fa-pen-nib"></i> Right from of verb Ruls</a>
+	  <a href="enggame02.html"><i class="fa-solid fa-gamepad"></i> Right from of verb Game</a>
+    </div>
+  </div>
+
+  <!-- Math Dropdown -->
+  <div class="dropdown">
+    <button class="dropbtn"><i class="fa-solid fa-calculator"></i> Math <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></button>
+    <div class="dropdown-content">
+      <a href="math.html"><i class="fa-solid fa-square-root-variable"></i> Math Practice</a>
+      <a href="mathmcq.html"><i class="fa-solid fa-list-check"></i> Math MCQ Test</a>
+      <a href="gamemath.html"><i class="fa-solid fa-dice"></i> Math Game01</a>
+      <a href="iqgamemath.html"><i class="fa-solid fa-brain"></i> Math Game02</a>
+    </div>
+  </div>
+
+  <!-- AI Dropdown -->
+  <div class="dropdown">
+    <button class="dropbtn"><i class="fa-solid fa-robot"></i> AI <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></button>
+    <div class="dropdown-content">
+      <a href="help.html"><i class="fa-solid fa-comment-dots"></i> AI Help</a>
+      <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+    </div>
+  </div>
+
+</nav>
+
+<!-- MAIN CONTENT CONTAINER -->
+<main class="container">
+
+  <!-- HERO CARD -->
+  <section class="card hero">
+    <h1 id="welcomeText">🚀 Welcome to Your Smart Study World</h1>
+    <p>
+      Learn Paragraph, Composition, Dialogue, Notes, Math Practice and AI Help — all integrated into one clean, automated dashboard designed for maximum efficiency.
+    </p>
+
+    <div class="btn-group">
+      <button class="main-btn" onclick="randomTip()"><i class="fa-solid fa-lightbulb"></i> Study Tip</button>
+      <button class="sec-btn" onclick="location.href='login.html'">🔐 Portal Login</button>
+    </div>
+
+    <p id="tipBox"></p>
+  </section>
+
+  <!-- LIVE CLOCK CARD -->
+  <section class="card side-card" style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+    <h2><i class="fa-regular fa-clock"></i> Live Clock</h2>
+    <div id="clock">--:--:--</div>
+    <span id="date-string" style="color: var(--text-muted); font-size: 14px;"></span>
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <section class="card hero">
+    <h2><i class="fa-solid fa-bolt"></i> Quick Launch Dashboard</h2>
+    <p>Jump directly into your most visited learning standard panels.</p>
+    <div class="grid-buttons">
+      <button onclick="location.href='paragraph.html'"><span>📝 Paragraph</span> <i class="fa-solid fa-arrow-right-long"></i></button>
+      <button onclick="location.href='notes.html'"><span>📚 Notes Hub</span> <i class="fa-solid fa-arrow-right-long"></i></button>
+      <button onclick="location.href='help.html'"><span>🤖 AI Chat Assistant</span> <i class="fa-solid fa-arrow-right-long"></i></button>
+      <button onclick="location.href='countdown.html'"><span>⏱️ Countdown Timer</span> <i class="fa-solid fa-arrow-right-long"></i></button>
+    </div>
+  </section>
+
+  <!-- PROGRESS TRACKER -->
+  <section class="card side-card">
+    <h2><i class="fa-solid fa-chart-line"></i> Daily Progress</h2>
+    <p>Track your daily learning metrics here.</p>
+    <div style="margin-top: 25px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px;">
+        <span>Study Goal Completion</span>
+        <span style="color: var(--primary-cyan); font-weight:600;">65%</span>
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar"></div>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted);"><i class="fa-solid fa-circle-info"></i> Updated few mins ago</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- SCRIPTS -->
+<script>
+// Dynamic & Accurate Real-time Clock
+function updateClock(){
+  const now = new Date();
+  
+  // Time
+  document.getElementById("clock").innerText = now.toLocaleTimeString();
+  
+  // Date Option 
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById("date-string").innerText = now.toLocaleDateString(undefined, options);
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Animated Study Tips
+function randomTip(){
+  const tips = [
+    "📖 Read 20 minutes daily without any screen distractions.",
+    "🌙 Quick revision before sleeping can boost memory retention dramatically.",
+    "✍️ Practice active recall by writing down what you just read from memory.",
+    "🎯 Solve your hardest or weakest subjects first when your brain is fresh.",
+    "🧠 Use clear bullet points to make smart summaries for upcoming exams."
+  ];
+
+  const tipBox = document.getElementById("tipBox");
+  tipBox.style.display = "block";
+  tipBox.innerHTML = `<strong>Tip:</strong> ${tips[Math.floor(Math.random() * tips.length)]}`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>⏳ Exam Countdown</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="routine.html">Routine</a>
+  <a href="notes.html">Notes</a>
+  <a href="countdown.html">Countdown</a>
+  <a href="help.html">Help</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h2>Select Exam Date</h2>
+    <input type="date" id="examDate">
+    <button onclick="countDays()">Calculate</button>
+    <p id="countdownResult"></p>
+  </div>
+
+  <div class="card">
+    <h2>Current Time</h2>
+    <p id="clock"></p>
+  </div>
+</div>
+
+<button id="chatBtn" onclick="toggleChat()">💬</button>
+<div id="chatBox">
+  <p id="chatReply">Ask countdown/help</p>
+  <input id="chatInput">
+  <button onclick="chatBot()">Send</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

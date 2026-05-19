@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Math Quiz Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        #scoreboard {
+            font-size: 1.1rem;
+            color: #333;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background: #ffffff;
+            border: 4px solid #4a90e2;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Falling Question */
+        #question-box {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff7675;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+            white-space: nowrap;
+        }
+
+        /* Answer Buttons Area */
+        #options-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            flex: 1;
+            padding: 15px 5px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #357abd;
+            transition: transform 0.1s;
+            text-align: center;
+        }
+
+        .option-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Game Over Screen */
+        #game-over {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        #game-over h2 {
+            font-size: 2.5rem;
+            color: #ff7675;
+            margin-bottom: 10px;
+        }
+
+        #game-over button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            background: #2ecc71;
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Math Drop Game 🧠</h1>
+    <div id="scoreboard">Score: <span id="score">0</span> | Lives: <span id="lives">3</span></div>
+
+    <!-- Falling Board -->
+    <div id="game-container">
+        <div id="question-box">5 + 3</div>
+
+        <!-- Game Over overlay -->
+        <div id="game-over">
+            <h2>Game Over!</h2>
+            <p>Your Final Score: <span id="final-score">0</span></p>
+            <button onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Action Buttons for Mobile/Desktop -->
+    <div id="options-container">
+        <button class="option-btn" onclick="checkAnswer(0)">?</button>
+        <button class="option-btn" onclick="checkAnswer(1)">?</button>
+        <button class="option-btn" onclick="checkAnswer(2)">?</button>
+    </div>
+
+    <script>
+        const questionBox = document.getElementById('question-box');
+        const scoreEl = document.getElementById('score');
+        const livesEl = document.getElementById('lives');
+        const gameOverScreen = document.getElementById('game-over');
+        const finalScoreEl = document.getElementById('final-score');
+        const buttons = document.querySelectorAll('.option-btn');
+
+        let score = 0;
+        let lives = 3;
+        let speed = 1.5; // slow and easy starting speed
+        let gameActive = true;
+        let questionY = -60;
+
+        let currentAnswer = 0;
+        let options = [0, 0, 0];
+
+        // 1. Generate Math Question
+        function generateQuestion() {
+            let num1 = Math.floor(Math.random() * 10) + 1;
+            let num2 = Math.floor(Math.random() * 10) + 1;
+            let isPlus = Math.random() > 0.5;
+
+            if (isPlus) {
+                questionBox.innerText = `${num1} + ${num2}`;
+                currentAnswer = num1 + num2;
+            } else {
+                if (num1 < num2) { [num1, num2] = [num2, num1]; } // avoiding negatives
+                questionBox.innerText = `${num1} - ${num2}`;
+                currentAnswer = num1 - num2;
+            }
+
+            // Generate wrong options
+            let wrong1 = currentAnswer + Math.floor(Math.random() * 3) + 1;
+            let wrong2 = currentAnswer - Math.floor(Math.random() * 3) - 1;
+            if (wrong2 < 0 || wrong2 === currentAnswer) wrong2 = currentAnswer + 5;
+
+            // Shuffle option list
+            options = [currentAnswer, wrong1, wrong2].sort(() => Math.random() - 0.5);
+
+            // Put answers inside the buttons
+            for (let i = 0; i < 3; i++) {
+                buttons[i].innerText = options[i];
+            }
+
+            // Reset position to top
+            questionY = -60;
+            questionBox.style.top = questionY + 'px';
+        }
+
+        // 2. Check Answer on Button Click
+        function checkAnswer(selectedIndex) {
+            if (!gameActive) return;
+
+            if (options[selectedIndex] === currentAnswer) {
+                score += 10;
+                scoreEl.innerText = score;
+                speed += 0.15; // slightly faster for fun
+            } else {
+                lives--;
+                livesEl.innerText = lives;
+            }
+
+            checkGameStatus();
+            if (gameActive) generateQuestion();
+        }
+
+        // 3. Game Loop Animation
+        function updateGame() {
+            if (!gameActive) return;
+
+            questionY += speed;
+            questionBox.style.top = questionY + 'px';
+
+            // If question hits the bottom floor without answering
+            if (questionY > 400) {
+                lives--;
+                livesEl.innerText = lives;
+                checkGameStatus();
+                if (gameActive) generateQuestion();
+            }
+
+            requestAnimationFrame(updateGame);
+        }
+
+        function checkGameStatus() {
+            if (lives <= 0) {
+                gameActive = false;
+                finalScoreEl.innerText = score;
+                gameOverScreen.style.display = 'flex';
+            }
+        }
+
+        // 4. Reset Game
+        function resetGame() {
+            score = 0;
+            lives = 3;
+            speed = 1.5;
+            gameActive = true;
+            scoreEl.innerText = score;
+            livesEl.innerText = lives;
+            gameOverScreen.style.display = 'none';
+            generateQuestion();
+            requestAnimationFrame(updateGame);
+        }
+
+        // Start initial game
+        generateQuestion();
+        requestAnimationFrame(updateGame);
+    </script>
+</body>
+</html>

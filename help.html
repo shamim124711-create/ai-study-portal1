@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart AI Help</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0f172a;
+}
+header{
+  text-align:center;
+  color:white;
+  padding:15px;
+  font-size:28px;
+}
+.menu{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  background:#1e293b;
+  padding:12px;
+}
+.menu button{
+  padding:10px 16px;
+  border:none;
+  border-radius:10px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+}
+.menu button:hover{
+  background:#1d4ed8;
+}
+.chat-container{
+  max-width:1000px;
+  margin:20px auto;
+  background:#111827;
+  border-radius:20px;
+  overflow:hidden;
+}
+.top{
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  color:white;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.avatar{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+}
+.chat-box{
+  height:450px;
+  overflow-y:auto;
+  padding:15px;
+  background:#1f2937;
+}
+.msg{
+  max-width:80%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  white-space:pre-wrap;
+}
+.user{
+  background:#2563eb;
+  color:white;
+  margin-left:auto;
+}
+.bot{
+  background:#374151;
+  color:white;
+}
+.input-area{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  background:#111827;
+}
+.input-area input{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+}
+.input-area button{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+@media(max-width:768px){
+  .chat-box{height:350px;}
+  .input-area{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<header>🤖 Smart Study AI</header>
+
+<nav class="menu">
+  <button onclick="location.href='index.html'">🏠 Home</button>
+  <button onclick="location.href='paragraph.html'">📖 Paragraph</button>
+  <button onclick="location.href='composition.html'">📝 Composition</button>
+  <button onclick="location.href='dialogue.html'">💬 Dialogue</button>
+  <button onclick="location.href='proverb.html'">📚 Proverb</button>
+</nav>
+
+<div class="chat-container">
+  <div class="top">
+    <div class="avatar">🤖</div>
+    <div>
+      <h2 style="margin:0;">Study Assistant</h2>
+      <small>Ask anything from your site</small>
+    </div>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot">Try: digital bangladesh paragraph / your aim in life composition</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Ask any topic...">
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="startVoice()">🎤</button>
+  </div>
+</div>
+
+<script>
+const studyData = {
+  "environment pollution": "Environment pollution is one of the greatest problems in the modern world. It means the contamination of air, water and soil.",
+  "digital bangladesh": "Digital Bangladesh means the use of technology in every sector of life. It helps education, healthcare, banking and communication.",
+  "my aim in life": "My aim in life is to become a software engineer. I want to build websites and AI tools for students.",
+  "tree plantation": "Tree plantation means planting trees in large numbers. Trees maintain ecological balance.",
+  "a rainy day": "A rainy day is a common scene in Bangladesh. The sky remains cloudy and rain falls continuously.",
+  "student life": "Student life is the most important stage of life. It is the time to gain knowledge and build character.",
+  "internet": "The internet is one of the greatest inventions of modern science.",
+  "global warming": "Global warming means the increase in earth's temperature due to pollution.",
+  "your aim in life composition": "Every human being has an aim in life. My aim is to become a software engineer and serve society.",
+  "importance of education composition": "Education is the backbone of a nation. It removes ignorance and brings prosperity.",
+  "a book fair composition": "A book fair is a place where books are displayed and sold. It is very popular among students.",
+  "dialogue between two friends": "A dialogue between two friends about studies can improve speaking skill.",
+  "honesty is the best policy": "সততাই সর্বোত্তম নীতি",
+  "time and tide wait for none": "সময় ও স্রোত কারো জন্য অপেক্ষা করে না"
+};
+
+function addMessage(text,type){
+  const box = document.getElementById("chatBox");
+  const div = document.createElement("div");
+  div.className = "msg " + type;
+  div.innerText = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function speak(text){
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 0.95;
+  speechSynthesis.speak(speech);
+}
+
+function smartReply(input){
+  input = input.toLowerCase().trim();
+
+  for(let key in studyData){
+    if(input.includes(key)) return studyData[key];
+  }
+
+  let bestMatch = "";
+  let maxScore = 0;
+  const words = input.split(" ");
+
+  for(let key in studyData){
+    let score = 0;
+    for(let word of words){
+      if(key.includes(word)) score++;
+    }
+    if(score > maxScore){
+      maxScore = score;
+      bestMatch = key;
+    }
+  }
+
+  if(bestMatch !== "") return studyData[bestMatch];
+
+  return "Sorry, answer not found. Add this topic in studyData list.";
+}
+
+function sendMessage(){
+  let input = document.getElementById("userInput").value.trim();
+  if(!input) return;
+
+  addMessage(input,"user");
+  document.getElementById("userInput").value = "";
+
+  let reply = smartReply(input);
+
+  setTimeout(()=>{
+    addMessage(reply,"bot");
+    speak(reply);
+  },500);
+}
+
+function startVoice(){
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    alert("Use Chrome browser");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  recognition.onresult = function(event){
+    let text = event.results[0][0].transcript;
+    document.getElementById("userInput").value = text;
+    sendMessage();
+  }
+}
+
+document.getElementById("userInput").addEventListener("keypress", function(e){
+  if(e.key==="Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>

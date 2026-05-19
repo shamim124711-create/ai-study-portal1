@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Number Puzzle</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        p.desc {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .game-card {
+            background: #1e293b;
+            border: 3px solid #334155;
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        /* 4x4 Grid Layout */
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: #0f172a;
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .tile {
+            aspect-ratio: 1;
+            background: #3b82f6;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2);
+            transition: background 0.1s;
+        }
+
+        .tile:active {
+            transform: scale(0.96);
+        }
+
+        /* Empty block styling */
+        .tile.empty {
+            background: #0f172a;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        /* When the tile is in the correct absolute position */
+        .tile.correct-pos {
+            background: #10b981;
+        }
+
+        #win-msg {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .restart-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Number Focus Grid ??</h1>
+    <p class="desc">???????? ????? ? ???? ?? ??????? ???????? ?????? ???????? ?????? ????? ???!!</p>
+
+    <div class="game-card">
+        <div class="stats-bar">
+            <div>Moves: <span id="moves">0</span></div>
+            <div>Time: <span id="timer">0</span>s</div>
+        </div>
+
+        <!-- Puzzle Grid Area -->
+        <div class="puzzle-grid" id="grid"></div>
+
+        <div id="win-msg">?? ????????! ???? ??????? ????? ???? ???????!</div>
+
+        <button class="restart-btn" onclick="initPuzzle()">Reset / Shuffle</button>
+    </div>
+
+    <script>
+        const gridEl = document.getElementById("grid");
+        const movesEl = document.getElementById("moves");
+        const timerEl = document.getElementById("timer");
+        const winMsg = document.getElementById("win-msg");
+
+        // Solved layout target
+        let tilesArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, ""];
+        let currentLayout = [];
+        let moves = 0;
+        let time = 0;
+        let timerInterval;
+        let gameStarted = false;
+
+        // 1. Initialize and Shuffle Puzzle
+        function initPuzzle() {
+            moves = 0;
+            time = 0;
+            movesEl.innerText = moves;
+            timerEl.innerText = time;
+            winMsg.style.display = "none";
+            clearInterval(timerInterval);
+            gameStarted = false;
+
+            // Simple shuffle algorithm that ensures the puzzle remains solvable
+            currentLayout = [...tilesArray];
+            
+            // Do random valid moves from the end state to shuffle it naturally
+            for (let i = 0; i < 100; i++) {
+                let emptyIndex = currentLayout.indexOf("");
+                let validMoves = getValidMoves(emptyIndex);
+                let randomMove = validMoves[Math.floor(Math.random() * validMoves.length)];
+                // Swap
+                [currentLayout[emptyIndex], currentLayout[randomMove]] = [currentLayout[randomMove], currentLayout[emptyIndex]];
+            }
+
+            renderGrid();
+        }
+
+        // Helper to find neighboring blocks that can slide into empty space
+        function getValidMoves(emptyIndex) {
+            let moves = [];
+            let row = Math.floor(emptyIndex / 4);
+            let col = emptyIndex % 4;
+
+            if (row > 0) moves.push(emptyIndex - 4); // Up
+            if (row < 3) moves.push(emptyIndex + 4); // Down
+            if (col > 0) moves.push(emptyIndex - 1); // Left
+            if (col < 3) moves.push(emptyIndex + 1); // Right
+            return moves;
+        }
+
+        // 2. Render HTML Grid
+        function renderGrid() {
+            gridEl.innerHTML = "";
+            currentLayout.forEach((value, index) => {
+                const tile = document.createElement("div");
+                tile.classList.add("tile");
+                
+                if (value === "") {
+                    tile.classList.add("empty");
+                } else {
+                    tile.innerText = value;
+                    // Visual aid: if item is in its actual final correct spot, color it green
+                    if (value === tilesArray[index]) {
+                        tile.classList.add("correct-pos");
+                    }
+                    tile.onclick = () => moveTile(index);
+                }
+                gridEl.appendChild(tile);
+            });
+        }
+
+        // 3. Move Tile Action
+        function moveTile(index) {
+            let emptyIndex = currentLayout.indexOf("");
+            let validMoves = getValidMoves(emptyIndex);
+
+            // If the clicked tile is next to the empty tile, swap them
+            if (validMoves.includes(index)) {
+                if (!gameStarted) {
+                    gameStarted = true;
+                    startTimer();
+                }
+
+                [currentLayout[emptyIndex], currentLayout[index]] = [currentLayout[index], currentLayout[emptyIndex]];
+                moves++;
+                movesEl.innerText = moves;
+                
+                renderGrid();
+                checkWin();
+            }
+        }
+
+        // 4. Start Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                time++;
+                timerEl.innerText = time;
+            }, 1000);
+        }
+
+        // 5. Check if sorted correctly (1 to 15)
+        function checkWin() {
+            let isWin = currentLayout.every((val, i) => val === tilesArray[i]);
+            if (isWin) {
+                clearInterval(timerInterval);
+                winMsg.style.display = "block";
+            }
+        }
+
+        // Run on Page Load
+        initPuzzle();
+    </script>
+</body>
+</html>

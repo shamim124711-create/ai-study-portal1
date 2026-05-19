@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Routine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>📅 Study Routine Planner</header>
+
+<nav class="menu">
+  <div class="dropdown">
+    <button class="dropbtn" onclick="location.href='index.html'">🏠 Home</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="card">
+    <h2>📝 Create Your Daily Routine</h2>
+    <p>Write your study routine below. It will save automatically in browser.</p>
+    <textarea id="routineText" rows="10" placeholder="Example: 6AM - Math, 8PM - English"></textarea>
+    <button onclick="saveRoutine()">💾 Save Routine</button>
+  </div>
+
+  <div class="card">
+    <h2>📖 Saved Routine</h2>
+    <p id="showRoutine">No routine saved yet.</p>
+  </div>
+
+</div>
+
+<script>
+function saveRoutine(){
+  const text = document.getElementById("routineText").value;
+  localStorage.setItem("myRoutine", text);
+  document.getElementById("showRoutine").innerText = text;
+}
+
+window.onload = function(){
+  const saved = localStorage.getItem("myRoutine");
+  if(saved){
+    document.getElementById("showRoutine").innerText = saved;
+    document.getElementById("routineText").value = saved;
+  }
+}
+</script>
+
+</body>
+</html>

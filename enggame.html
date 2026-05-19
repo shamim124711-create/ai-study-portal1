@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Scramble Game with Answer Helper</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: #e2d5f3;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .game-card {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .scrambled-word {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #6c5ce7;
+            margin: 20px 0;
+            text-transform: uppercase;
+            word-wrap: break-word;
+        }
+
+        .hint-box {
+            font-size: 1rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #6c5ce7;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            color: white;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .skip-btn { background: #e67e22; }
+        .answer-btn { background: #9b59b6; }
+        .check-btn { background: #2ecc71; flex-basis: 100%; } /* Check button full width row */
+
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-height: 24px;
+        }
+
+        /* Game Over Screen */
+        .game-over-screen {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            border-radius: 20px;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .game-over-screen h2 {
+            font-size: 2.5rem;
+            color: #2ecc71;
+            margin-bottom: 10px;
+        }
+
+        .game-over-screen button {
+            margin-top: 25px;
+            background: #3498db;
+            padding: 12px 40px;
+            flex: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Word Scramble Plus 🧩</h1>
+    <p class="subtitle">অক্ষরগুলো সাজাও! না পারলে উত্তর দেখার সুযোগ আছে।</p>
+
+    <div class="game-card">
+        <!-- Stats -->
+        <div class="stats">
+            <div>Score: <span id="score">0</span></div>
+            <div>Time Left: <span id="timer">45</span>s</div>
+        </div>
+
+        <!-- Word Area -->
+        <div class="scrambled-word" id="scrambled-word">LOADING</div>
+        <div class="hint-box">Hint: <span id="hint">Loading...</span></div>
+
+        <!-- Input Area -->
+        <input type="text" id="user-input" placeholder="Enter correct word" maxlength="20" autocomplete="off">
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+            <button class="skip-btn" onclick="skipWord()">Skip</button>
+            <button class="answer-btn" onclick="showAnswer()">Show Answer (-5)</button>
+            <button class="check-btn" onclick="checkWord()">Check Answer</button>
+        </div>
+
+        <!-- Success/Error/Answer Message -->
+        <div id="message"></div>
+
+        <!-- Game Over Overlay -->
+        <div class="game-over-screen" id="game-over">
+            <h2>Time's Up!</h2>
+            <p style="font-size: 1.2rem;">Your Final Score: <span id="final-score">0</span></p>
+            <button onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        const words = [
+            { word: "apple", hint: "A delicious red or green fruit" },
+            { word: "computer", hint: "An electronic device used for coding/gaming" },
+            { word: "science", hint: "The study of the physical and natural world" },
+            { word: "school", hint: "A place where students go to learn" },
+            { word: "earth", hint: "The planet we live on" },
+            { word: "garden", hint: "A place with beautiful flowers and plants" },
+            { word: "oxygen", hint: "We need this gas to breathe" },
+            { word: "nature", hint: "Green trees, rivers, and wildlife" },
+            { word: "water", hint: "Liquid essential for all living things" },
+            { word: "robot", hint: "A machine that can perform human tasks" }
+        ];
+
+        let score = 0;
+        let timeLeft = 45; // Increased time a bit
+        let currentWord = "";
+        let timerInterval;
+        let gameActive = true;
+
+        const scrambledWordEl = document.getElementById("scrambled-word");
+        const hintEl = document.getElementById("hint");
+        const userInput = document.getElementById("user-input");
+        const scoreEl = document.getElementById("score");
+        const timerEl = document.getElementById("timer");
+        const messageEl = document.getElementById("message");
+        const gameOverScreen = document.getElementById("game-over");
+        const finalScoreEl = document.getElementById("final-score");
+
+        function initGame() {
+            if (!gameActive) return;
+            
+            let randomObj = words[Math.floor(Math.random() * words.length)];
+            currentWord = randomObj.word.toLowerCase();
+            hintEl.innerText = randomObj.hint;
+
+            let wordArray = currentWord.split("");
+            for (let i = wordArray.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [wordArray[i], wordArray[j]] = [wordArray[j], wordArray[i]];
+            }
+            
+            if(wordArray.join("") === currentWord) {
+                wordArray.reverse();
+            }
+
+            scrambledWordEl.innerText = wordArray.join("");
+            userInput.value = "";
+            messageEl.innerText = "";
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if(timeLeft > 0) {
+                    timeLeft--;
+                    timerEl.innerText = timeLeft;
+                } else {
+                    clearInterval(timerInterval);
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function checkWord() {
+            if (!gameActive) return;
+            let userValue = userInput.value.toLowerCase().trim();
+
+            if (!userValue) {
+                messageEl.style.color = "#e74c3c";
+                messageEl.innerText = "Please enter a word first!";
+                return;
+            }
+
+            if (userValue === currentWord) {
+                score += 10;
+                scoreEl.innerText = score;
+                messageEl.style.color = "#2ecc71";
+                messageEl.innerText = "🎉 Correct Answer! +10 Points";
+                timeLeft += 5; 
+                timerEl.innerText = timeLeft;
+                
+                setTimeout(initGame, 1200); 
+            } else {
+                messageEl.style.color = "#e74c3c";
+                messageEl.innerText = "❌ Oops! Wrong word, try again.";
+            }
+        }
+
+        // New Feature: Show Answer Button Function
+        function showAnswer() {
+            if (!gameActive) return;
+            
+            // Deduct score as penalty
+            score -= 5;
+            scoreEl.innerText = score;
+
+            // Show answer in message box
+            messageEl.style.color = "#9b59b6";
+            messageEl.innerText = `💡 The answer is: ${currentWord.toUpperCase()}`;
+
+            // Auto load next word after 3 seconds so they can't just copy it infinitely
+            setTimeout(() => {
+                if (gameActive) initGame();
+            }, 3000);
+        }
+
+        userInput.addEventListener("keyup", (e) => {
+            if(e.key === "Enter") checkWord();
+        });
+
+        function skipWord() {
+            initGame();
+        }
+
+        function endGame() {
+            gameActive = false;
+            finalScoreEl.innerText = score;
+            gameOverScreen.style.display = "flex";
+        }
+
+        function restartGame() {
+            score = 0;
+            timeLeft = 45;
+            gameActive = true;
+            scoreEl.innerText = score;
+            timerEl.innerText = timeLeft;
+            gameOverScreen.style.display = "none";
+            initGame();
+            startTimer();
+        }
+
+        initGame();
+        startTimer();
+    </script>
+</body>
+</html>
